@@ -49,3 +49,9 @@ In Night 1 complete all seven required objectives. Open the bonus button before 
 After installing the browser check dependencies above, run `node tests/range.mjs` to check themes, decoy deployment, packet filtering, report export and desktop layout. Run `node tests/srank.mjs` to exercise the bonus path through handover.
 
 Run `node tests/perf.mjs` to measure eight seconds of NetMap rendering per viewport with SEC-Term, SIEM and Comms open. The test counts WebGL frame clears and records the 95th percentile browser frame interval. Results depend on the display, driver, thermal load and browser.
+
+## Night 2 and campaign tests
+
+Night 2 loads [night2_hearing.json](src/missions/night2_hearing.json) after a Night 1 victory. The original ledger is tracked by a successful file read. The final decision in the Ethics channel must preserve patient privacy. Completing the required evidence chain triggers the campaign debrief immediately.
+
+Run `node tests/finale.mjs` with the development server on port 5173. The test uses an isolated browser profile with Night 2 unlocked. It exercises a missed evidence deadline, retry, the complete evidence route, final victory and the campaign completion marker after reload. The separate `node tests/srank.mjs` test earns the unlock through Night 1.

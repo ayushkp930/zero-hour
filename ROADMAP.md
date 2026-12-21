@@ -1,15 +1,21 @@
-# ZERO HOUR | Six delivery phases
+# ZERO HOUR · Release status
 
-| Phase | Scope | Exit test |
-| --- | --- | --- |
-| 1. Foundation and cinematic | Vite client, state stores, procedural audio, globe, call, biometric menu and desktop handoff | All three modes reach a running clock and sign out. Type checks and production build pass. |
-| 2. SOC workstation | Window manager, taskbar, threat HUD, SIEM, SEC-Term, HashScan, chat, CCTV, NetMap, DarkNet Intel dockable Co-Pilot, WireTrace and StrikeSuite | Focus, minimize and reopen tools while preserving their state. |
-| 3. Incident response | Deterministic event timeline, alert triage, evidence, simulated containment, optional S-rank and staging report | Replay a seeded incident and verify consistent outcomes and penalties. |
-| 4. Night campaign | Branching calls, facility CCTV, access controls, credit economy and endings | Complete a shift through two distinct decision paths and restore a checkpoint. |
-| 5. Endless mode and tuning | Scenario generator, difficulty scaling, accessibility, graphics presets and performance profiling | Complete a seeded soak test and profile 60 FPS at 1080p on representative integrated Intel hardware. |
-| 6. Steam desktop release | Tauri v2, scoped native capabilities, local saves, Steam integration, packaging and QA | Install and launch clean Windows and Linux builds, test offline saves, upgrades and controller input. |
+## Windows 1.0.0
 
-Phases 1–5 run in the browser. Before Phase 6 verify the Rust toolchain, Windows MSVC linker and SDK, WebView2 and the Linux WebKitGTK build environment.
+| Area | Delivered |
+| --- | --- |
+| Cinematic | Kernel boot, threat globe, encrypted call and biometric login |
+| Workstation | Window manager, nine security apps, three palettes and procedural audio |
+| Incident response | Timed JSON scenarios, integrity, false positives, counter-ops and debriefs |
+| Campaign | The Ransomware Breach and The Glasshouse Hearing, with persistent campaign unlocks |
+| Training and replay | First Shift Guided Hints, Endless scores and the Pen-Test report |
+| Packaging | Windows x64 Tauri executable and NSIS installer with the WebView2 offline runtime |
 
+## Remaining release checks
 
+- Run setup and uninstall on a clean offline Windows machine that lacks WebView2.
+- Test display scaling, keyboard focus and sustained frame times on more integrated GPUs.
+- Review signing and distribution before wider release.
+
+Linux packaging, Steam integration, cloud saves and in-progress checkpoints are outside the current release.
 

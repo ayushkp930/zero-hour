@@ -1,10 +1,10 @@
-# ZERO HOUR | Night 1
+# ZERO HOUR | Architecture
 
 ## Local development
 
 Use a current Node LTS and npm. Run `npm ci`, then `npm run dev`. Open the URL Vite prints in a WebGL 2 browser. A click or keypress unlocks the Tone.js graph. Press a letter during boot to hear audio without skipping. Space, Enter and Escape advance the cinematic, with a one-second lockout during boot. Settings can replay it. Settings and the Endless record persist in browser localStorage.
 
-Run `npx tsc --noEmit` to check strict types and `npm run build` to check again and emit the static client in dist. Use `npm run preview` for the production bundle. Relative asset paths keep the bundle portable for the eventual desktop shell.
+Run `npx tsc --noEmit` to check strict types and `npm run build` to check again and emit the static client in dist. Use `npm run preview` for the production bundle. Relative asset paths keep the bundle portable for the Tauri desktop shell.
 
 ## Scene ownership
 
@@ -87,4 +87,5 @@ The Windows build procedure and output checks are in [WINDOWS.md](WINDOWS.md). T
 After installing test dependencies with `npm install --prefix tests`, run `npm run build` and `node tests/production.cjs` from the project directory with Chrome installed. The test serves dist on a temporary loopback port with the configured content security policy. It plays the intro, exercises the guide and shortcuts, checks minimized frame counts, closes and reopens the map ten times, and samples the garbage-collected JS heap and Web Audio graph. The local server closes on completion. WebView2 integration still needs a native run.
 
 Tone uses a shared master bus, three ambient oscillators, twelve gated triangle voices and a gated pink noise source. UI actions schedule gain and pitch changes on those existing voices. The desktop vignette wakes on state changes and resize. Closing NetMap disposes geometry, textures, materials, controls and renderer and releases the detached WebGL context. Rebuilding the topology on a retained canvas keeps its context for the next renderer.
+
 
