@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "facility": "Orion Financial • Training range",
+  "title": "Ethical Hacking Pen-Test • Staging review",
+  "duration": 3600,
+  "map": [
+    "SW-LAB",
+    "EDGE-LAB",
+    "AUTH-LAB",
+    "LEDGER",
+    "ROOM-LAB",
+    "VAULT-LAB",
+    "corp-fin-staging"
+  ],
+  "hosts": [
+    {
+      "id": "SOC-07",
+      "name": "Analyst console",
+      "ip": "192.0.2.10",
+      "subnet": "Control",
+      "files": {}
+    },
+    {
+      "id": "SW-LAB",
+      "name": "Range fabric",
+      "ip": "192.0.2.11",
+      "subnet": "Backbone",
+      "files": {}
+    },
+    {
+      "id": "EDGE-LAB",
+      "name": "Edge emulator",
+      "ip": "192.0.2.12",
+      "subnet": "Perimeter",
+      "files": {}
+    },
+    {
+      "id": "AUTH-LAB",
+      "name": "Identity mirror",
+      "ip": "192.0.2.13",
+      "subnet": "Identity",
+      "files": {}
+    },
+    {
+      "id": "LEDGER",
+      "name": "Test ledger",
+      "ip": "192.0.2.14",
+      "subnet": "Records",
+      "files": {}
+    },
+    {
+      "id": "ROOM-LAB",
+      "name": "Range monitor",
+      "ip": "192.0.2.15",
+      "subnet": "Physical",
+      "files": {}
+    },
+    {
+      "id": "VAULT-LAB",
+      "name": "Recovery vault",
+      "ip": "192.0.2.16",
+      "subnet": "Recovery",
+      "files": {}
+    },
+    {
+      "id": "corp-fin-staging",
+      "name": "Finance staging",
+      "ip": "192.0.2.17",
+      "subnet": "Staging",
+      "files": {}
+    }
+  ],
+  "processes": [],
+  "sample": {
+    "hash": "9ed5707da478d588f25d59fc5dad92a1d3fd9a442b1d153514bfa3972f674799",
+    "host": "corp-fin-staging",
+    "path": "/tmp/svchost_upd.bin",
+    "family": "Range Echo",
+    "ip": "203.0.113.82",
+    "body": "AEGIS inert training sample | KronosLock.v3"
+  },
+  "acts": [
+    {
+      "at": 0,
+      "title": "Authorized lab"
+    }
+  ],
+  "events": [],
+  "threads": [
+    {
+      "id": "Range lead",
+      "name": "M. Ellis",
+      "at": 0,
+      "text": "Review corp-fin-staging only. The archive contains test records. Attach the evidence reference to your report.",
+      "options": [
+        "Acknowledge",
+        "Request scope"
+      ],
+      "correct": 0,
+      "reply": "Use StrikeSuite to start the inventory."
+    }
+  ],
+  "traps": [],
+  "deadlines": [],
+  "goals": [
+    {
+      "key": "scope",
+      "label": "Confirm lab scope",
+      "app": "strike",
+      "hint": "Read the rules of engagement and accept the staging assignment.",
+      "at": 0,
+      "command": "",
+      "threat": false
+    },
+    {
+      "key": "survey",
+      "label": "Review service inventory",
+      "app": "strike",
+      "hint": "Inspect the signed snapshot for policy exceptions.",
+      "at": 0,
+      "command": "",
+      "threat": false
+    },
+    {
+      "key": "evidence",
+      "label": "Pin the escrow exchange",
+      "app": "wire",
+      "hint": "Filter protocol:C2-BEACON, select the escrow packet and pin its case reference.",
+      "at": 0,
+      "command": "",
+      "threat": false
+    },
+    {
+      "key": "recovered",
+      "label": "Retrieve the test key",
+      "app": "strike",
+      "hint": "Match the recovery ticket to the captured reference.",
+      "at": 0,
+      "command": "",
+      "threat": false
+    },
+    {
+      "key": "contained",
+      "label": "Validate remediation",
+      "app": "strike",
+      "hint": "Run the local containment exercise to retire the exposed test export.",
+      "at": 0,
+      "command": "",
+      "threat": false
+    },
+    {
+      "key": "report",
+      "label": "Generate vulnerability report",
+      "app": "strike",
+      "hint": "Review the findings and export the report.",
+      "at": 0,
+      "command": "",
+      "threat": false
+    }
+  ],
+  "required": [
+    "scope",
+    "survey",
+    "evidence",
+    "recovered",
+    "contained",
+    "report"
+  ]
+}

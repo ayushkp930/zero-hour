@@ -1,0 +1,296 @@
+.strikeApp,
+.wireApp {
+  height: 100%;
+  background: linear-gradient(120deg, var(--tint), transparent 60%);
+}
+.strikeApp {
+  padding: 1.5em 2em;
+}
+.opsIntro,
+.checkpoints,
+.checkpoints > div,
+.opsIntro span,
+.operation,
+.chip,
+.captureTools,
+.captureTools label,
+.packetDetail > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+}
+.opsIntro,
+.checkpoints {
+  justify-content: space-between;
+}
+.opsIntro h2 {
+  font-size: 2.25em;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.opsIntro span {
+  padding: 0.45em 0.8em;
+  color: var(--cyan);
+  border: 1px solid var(--line);
+}
+.checkpoints {
+  margin: 1.1em 0 1.5em;
+  color: var(--muted);
+  font: 700 1.06em Rajdhani;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.checkpoints > div {
+  border-top: 2px solid var(--line);
+  padding-top: 0.7em;
+  flex: 1;
+  white-space: nowrap;
+  gap: 0.4em;
+}
+.checkpoints .now,
+.checkpoints .done {
+  color: var(--cyan);
+  border-color: currentColor;
+}
+.checkpoints .now {
+  color: var(--highlight);
+}
+.operation {
+  background: linear-gradient(110deg, var(--tint), var(--shade));
+  border: 1px solid var(--line);
+  padding: 1.4em 2em;
+  gap: 2em;
+}
+.operation p,
+.opsGrid p {
+  margin: 0.6em 0;
+}
+.operation .light {
+  width: auto;
+  min-width: 18em;
+}
+.dial {
+  flex: none;
+  position: relative;
+  width: 10.5em;
+  aspect-ratio: 1;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  color: var(--cyan);
+  border-radius: 50%;
+  background: repeating-conic-gradient(var(--line) 0deg 1deg, transparent 1deg 6deg);
+  isolation: isolate;
+}
+.dial:before {
+  position: absolute;
+  content: '';
+  inset: 9%;
+  background: var(--surface);
+  z-index: -1;
+  border-radius: 50%;
+}
+.dial svg:first-child {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 3;
+}
+.dial circle + circle {
+  stroke: var(--cyan);
+  transition: stroke-dasharray 0.1s;
+}
+.dial svg:nth-child(2) {
+  width: 3em;
+  height: 3em;
+  animation: rotate 9s linear infinite;
+  filter: drop-shadow(0 0 7px currentColor);
+}
+.dial b {
+  font: 700 1.6em Rajdhani;
+}
+.opsGrid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1.4em;
+  margin-top: 1.5em;
+}
+.opsGrid > div {
+  min-width: 0;
+}
+.opsGrid h3 {
+  color: var(--highlight);
+  margin-bottom: 0.6em;
+}
+.recordList > div {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr auto;
+  gap: 0.2em 0.6em;
+  border-top: 1px solid var(--line);
+  padding: 0.7em 0;
+}
+.recordList small {
+  color: var(--muted);
+  grid-column: 1/-1;
+  font-size: 0.95em;
+}
+.trapPanel {
+  padding-left: 1.3em;
+  border-left: 1px solid var(--line);
+}
+.trapPanel h3:not(:first-child) {
+  margin-top: 1.4em;
+}
+.trapPanel div {
+  display: flex;
+  justify-content: space-between;
+  line-height: 1.9;
+}
+.trapPanel div span {
+  color: var(--muted);
+}
+.chip {
+  background: var(--tint);
+  border: 1px solid var(--line);
+  color: var(--cyan);
+  padding: 0.6em 0.9em;
+  white-space: nowrap;
+  justify-content: center;
+}
+.chip:hover {
+  border-color: currentColor;
+}
+.opsReport {
+  white-space: pre-wrap;
+  background: var(--shade);
+  border: 1px solid var(--line);
+  padding: 1.4em;
+  margin-top: 1em;
+  line-height: 1.75;
+}
+.wireApp {
+  display: flex;
+  flex-direction: column;
+}
+.captureTools,
+.packetDetail {
+  padding: 1em 1.25em;
+}
+.captureTools label {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--line);
+  padding: 0.6em 0.9em;
+  background: var(--shade);
+}
+.captureTools input {
+  flex: 1;
+  min-width: 0;
+  outline: none;
+  cursor: text;
+}
+.packet {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 4em 7em 8.4em 11em 11em 5em minmax(0, 1fr);
+  padding: 0.55em 1em;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+  font-size: 0.98em;
+}
+.packet > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.packetList {
+  overflow-anchor: none;
+  flex: 1;
+}
+.packet b {
+  color: var(--cyan);
+}
+.packet span:first-child,
+.headings {
+  color: var(--muted);
+}
+.headings {
+  background: var(--shade);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.packet.HTTP b {
+  color: var(--amber);
+}
+.packet.DNS b {
+  color: var(--highlight);
+}
+.packet.TCP b {
+  color: var(--muted);
+}
+.packet.C2-BEACON {
+  background: color-mix(in srgb, var(--pink) 8%, transparent);
+}
+.packet.C2-BEACON b {
+  color: var(--pink);
+}
+.packet.inspected,
+.packet:hover {
+  background: var(--tint);
+  box-shadow: inset 3px 0 var(--cyan);
+}
+.packetDetail {
+  height: 14em;
+  border-top: 1px solid var(--line);
+  background: var(--shade);
+}
+.packetDetail h3 {
+  margin-right: auto;
+}
+.packetDetail > div:first-child {
+  margin-bottom: 0.7em;
+}
+.hex {
+  display: grid;
+  grid-template-columns: 5em 27em 1fr;
+  line-height: 1.6;
+}
+.hex span {
+  color: var(--muted);
+}
+.hex b {
+  color: var(--cyan);
+  white-space: pre;
+}
+.opsProgress {
+  color: var(--cyan);
+  font-size: 0.95em;
+  padding: 1em 0;
+}
+.opsProgress progress {
+  display: block;
+  width: 100%;
+  height: 0.65em;
+  margin-top: 0.6em;
+  accent-color: var(--cyan);
+}
+@container (max-width:780px) {
+  .packet {
+    font-size: 10.5px;
+    grid-template-columns: 3em 6em 7em 9.5em 9.5em 4em 1fr;
+  }
+  .strikeApp {
+    font-size: 11px;
+    padding: 1em;
+  }
+  .captureTools > span {
+    display: none;
+  }
+  .wireApp {
+    font-size: 11px;
+  }
+}

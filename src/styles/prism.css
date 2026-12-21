@@ -1,0 +1,266 @@
+@property --haze {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #00f5d4;
+}
+main[data-theme] {
+  --highlight: color-mix(in srgb, var(--secondary) 60%, white);
+  --surface: color-mix(in srgb, var(--base) 86%, var(--secondary));
+  --shade: color-mix(in srgb, var(--base) 93%, var(--secondary));
+  --tint: color-mix(in srgb, var(--cyan) 10%, transparent);
+  --stroke: color-mix(in srgb, var(--secondary) 35%, #353450);
+  --mutedText: #afbad1;
+  --light: color-mix(in srgb, var(--cyan) 75%, white);
+  background: var(--base);
+  transition:
+    --haze 3s,
+    background 0.6s;
+  color: #e2e8f0;
+}
+main[data-theme='DEUS_GOLD'] {
+  --surface: #25201a;
+  --shade: #141311;
+  --mutedText: #cfbfab;
+  --stroke: #55432c;
+}
+main[data-theme='CRIMSON_OVERDRIVE'] {
+  --surface: #26171e;
+  --shade: #190f14;
+  --stroke: #583340;
+  --mutedText: #cebac3;
+  --light: #ff839b;
+}
+main[data-theme] .stars {
+  background: linear-gradient(125deg, transparent, var(--tint));
+}
+.lighting,
+.lighting:after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.lighting:after {
+  content: '';
+  background:
+    radial-gradient(ellipse at 22% 12%, color-mix(in srgb, var(--haze) 23%, transparent), transparent 45%),
+    radial-gradient(
+      ellipse at 81% 71%,
+      color-mix(in srgb, var(--secondary) 26%, transparent),
+      transparent 52%
+    ),
+    radial-gradient(ellipse at 42% 111%, color-mix(in srgb, var(--pink) 12%, transparent), transparent 39%);
+  opacity: calc(0.52 + 0.42 * var(--bloom));
+  animation: drift 19s ease-in-out infinite alternate;
+}
+.lighting i {
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: var(--cyan);
+  position: absolute;
+  box-shadow: 0 0 7px var(--cyan);
+  animation: mote linear infinite;
+  opacity: 0.45;
+}
+.lighting i:nth-child(3n) {
+  background: var(--highlight);
+}
+@keyframes drift {
+  from {
+    transform: scale(1.06) translateX(-2%);
+  }
+  to {
+    transform: scale(1.23) translateX(6%);
+  }
+}
+@keyframes mote {
+  0% {
+    translate: 0 6vh;
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.7;
+  }
+  100% {
+    translate: 4vw -27vh;
+    opacity: 0;
+  }
+}
+[data-quality='Low'] .lighting i:nth-child(2n),
+[data-quality='Low'] .lighting i:nth-child(3n) {
+  display: none;
+}
+[data-quality='Low'] .lighting:after {
+  animation: none;
+}
+[data-theme] .orbit {
+  border-color: var(--stroke);
+  background: radial-gradient(circle, var(--base) 53%, var(--tint) 64%, transparent 72%);
+  box-shadow: 0 0 140px var(--tint);
+}
+[data-theme] .orbit:after {
+  background: repeating-conic-gradient(var(--light) 0 0.16deg, transparent 0.18deg 2deg);
+  opacity: 0.46;
+}
+[data-theme] .orbit div,
+[data-theme] .orbit:before,
+[data-theme] header,
+[data-theme] footer {
+  border-color: var(--stroke);
+}
+[data-theme] header button {
+  background: var(--shade);
+  color: var(--light);
+  border-color: var(--stroke);
+}
+[data-theme] .login h1 {
+  filter: drop-shadow(0 0 calc(17px * var(--bloom)) var(--tint));
+}
+[data-theme] .login {
+  width: min(34vw, 49vh);
+}
+[data-theme] .actions {
+  margin: 3.5vh 0 2.4vh;
+  width: 100%;
+  gap: 1.2vh;
+}
+[data-theme] .action {
+  background: linear-gradient(110deg, var(--surface), var(--shade));
+  border-color: var(--stroke);
+  border-left-color: var(--highlight);
+  font-size: clamp(16px, 2.45vh, 28px);
+  gap: 0.9em;
+}
+[data-theme] .action svg {
+  color: var(--highlight);
+}
+[data-theme] .action:hover {
+  border-color: var(--cyan);
+  color: var(--light);
+  box-shadow: 0 0 20px var(--tint);
+}
+[data-theme] .action.primary {
+  background: linear-gradient(115deg, var(--cyan), var(--light));
+  color: var(--base);
+}
+[data-theme] .primary svg {
+  color: inherit;
+}
+[data-theme] .primary small {
+  border-color: currentColor;
+}
+[data-theme] .action.pen {
+  border-left-color: var(--pink);
+}
+.action.pen small {
+  margin-left: auto;
+  letter-spacing: 0.05em;
+  font: bold 0.68em 'IBM Plex Mono';
+  color: var(--pink);
+}
+.action.pen small + svg:last-child {
+  margin-left: 0;
+}
+[data-theme] .action.pen svg {
+  color: var(--pink);
+}
+[data-theme] .identity,
+[data-theme] aside,
+[data-theme] footer,
+[data-theme] header small,
+[data-theme] .boot,
+[data-theme] .monitor {
+  color: var(--mutedText);
+}
+[data-theme] .panel,
+[data-theme] .reportSheet {
+  background: linear-gradient(135deg, var(--surface), var(--shade) 50%, var(--base));
+  border-color: var(--stroke);
+  box-shadow: 0 12px 80px #000a;
+}
+[data-theme] .call {
+  border-top-color: var(--red);
+}
+[data-theme] .debrief.survived {
+  background: radial-gradient(ellipse at top, var(--surface), var(--base));
+}
+[data-theme] .reportSheet {
+  border-top-color: var(--tone);
+}
+[data-theme] .scoreGrid,
+[data-theme] .reportTop {
+  border-color: var(--stroke);
+}
+[data-theme] .options {
+  width: min(90vw, 478px);
+  padding: 2.2em;
+}
+[data-theme] .options .action {
+  height: 3em;
+  margin-top: 1.25em;
+}
+[data-theme] .options label {
+  margin-top: 1.05em;
+}
+.themePicker {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.65em;
+  margin-top: 1.5em;
+}
+.themePicker button {
+  border: 1px solid var(--stroke);
+  font: 700 1.12em Rajdhani;
+  text-transform: uppercase;
+  padding: 0.55em;
+  letter-spacing: 0.05em;
+  background: var(--base);
+}
+.themePicker i {
+  display: block;
+  height: 1.3em;
+  background: linear-gradient(112deg, #00f5d4 40%, #9d4edd 40% 72%, #ff2e93 72%);
+  margin-bottom: 0.52em;
+}
+.themePicker button:nth-child(2) i {
+  background: linear-gradient(112deg, #f5a623 40%, #302319 40% 72%, #10b981 72%);
+}
+.themePicker button:last-child i {
+  background: linear-gradient(112deg, #ff2a4b 40%, #352532 40% 72%, #e2e8f0 72%);
+}
+.themePicker button[aria-pressed='true'] {
+  border-color: var(--cyan);
+  box-shadow: 0 0 12px var(--tint);
+}
+.themeName {
+  margin: 0.8em 0 1.5em;
+  color: var(--light);
+  font-size: 0.91em;
+  letter-spacing: 0.08em;
+}
+[data-theme] .preferences select {
+  color: var(--light);
+  border-color: var(--stroke);
+  background: var(--base);
+}
+[data-theme] .preferences input[type='range'] {
+  margin-top: 0.6em;
+}
+[data-theme] .options h2 {
+  color: var(--light);
+}
+@media (max-width: 1100px) {
+  [data-theme] .login {
+    width: min(42vw, 49vh);
+  }
+  [data-theme] .action {
+    gap: 0.65em;
+    padding: 0 0.75em;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  [data-theme] .login {
+    width: min(88vw, 49vh);
+  }
+}

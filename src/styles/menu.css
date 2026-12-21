@@ -1,0 +1,209 @@
+.login {
+  position: absolute;
+  left: 9%;
+  top: 50%;
+  translate: 0 -49%;
+  width: min(33vw, 49vh);
+  animation: enter 0.65s;
+}
+.eyebrow,
+.identity,
+aside {
+  color: #8ab2c1;
+  font-size: clamp(10px, 0.8vw, 14px);
+  letter-spacing: 0.16em;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  color: var(--cyan);
+  gap: 1rem;
+  margin-bottom: 2vh;
+}
+.eyebrow i {
+  width: 2.7em;
+  height: 0.85em;
+  background: repeating-linear-gradient(115deg, var(--cyan) 0 3px, transparent 3px 6px);
+}
+h1 {
+  filter: drop-shadow(0 0 15px #00eeff25);
+  margin-left: -0.5%;
+}
+.actions {
+  margin: 5.5vh 0 2.6vh;
+  width: 92%;
+  display: grid;
+  gap: 1.35vh;
+}
+.action {
+  font:
+    700 clamp(17px, 2.6vh, 29px) Rajdhani,
+    sans-serif;
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 1.1em;
+  padding: 0 1.2em;
+  height: clamp(42px, 7vh, 82px);
+  background: linear-gradient(105deg, #0d202c, #08121cf0);
+  border: 1px solid #2a4959;
+  border-left: 3px solid #477285;
+  text-align: left;
+  width: 100%;
+}
+.action svg {
+  color: #88b6c6;
+  width: 1.09em;
+}
+.action svg:last-child:not(:first-child) {
+  margin-left: auto;
+  width: 0.87em;
+}
+.action:hover,
+.action:focus-visible {
+  border-color: var(--cyan);
+  background: #103141;
+}
+.primary,
+.primary:hover,
+.primary:focus-visible {
+  background: var(--cyan);
+  color: #03121c;
+  border: 0;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+}
+.primary svg {
+  color: inherit;
+}
+.primary small {
+  margin-left: auto;
+  font:
+    bold 0.61em 'IBM Plex Mono',
+    monospace;
+  letter-spacing: 0.08em;
+  border: 1px solid #036879;
+  padding: 0.22em 0.55em;
+}
+.primary small + svg:last-child {
+  margin-left: -0.42em;
+}
+.identity {
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+}
+aside {
+  position: absolute;
+  bottom: 11.5%;
+  right: var(--edge);
+  font-size: 0.86rem;
+}
+aside span {
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+}
+.veil,
+.desktop {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 5;
+}
+.veil {
+  background: #020712b8;
+  backdrop-filter: blur(5px);
+}
+.panel {
+  padding: clamp(20px, 4vh, 48px);
+  border: 1px solid #275062;
+  background: #06121ced;
+  box-shadow: 0 16px 80px #000c;
+  width: min(90vw, 470px);
+  animation: enter 0.25s;
+}
+h2 {
+  font:
+    700 1.8rem Rajdhani,
+    sans-serif;
+  letter-spacing: 0.12em;
+  color: var(--cyan);
+}
+.options label,
+.options .action,
+.desktop .action {
+  margin-top: 2rem;
+}
+.options label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  letter-spacing: 0.1em;
+}
+.options input[type='range'] {
+  width: 100%;
+  margin-top: 1rem;
+}
+.options input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+}
+.desktop {
+  margin: auto;
+  height: fit-content;
+  gap: 1rem;
+}
+.scan {
+  text-align: center;
+}
+.scan svg {
+  margin: 0 auto 2rem;
+  color: var(--cyan);
+  animation: pulse 0.4s infinite alternate;
+}
+.scan .progress div {
+  animation: verify 1s linear;
+}
+@keyframes verify {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+@keyframes pulse {
+  to {
+    opacity: 0.35;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .login {
+    width: min(74vw, 46vh);
+  }
+  .OS_LOGIN > canvas {
+    opacity: 0.34;
+  }
+  .actions {
+    width: 100%;
+  }
+  aside {
+    display: none;
+  }
+}
+@media (max-height: 600px) {
+  .actions {
+    margin: 2vh 0;
+  }
+  .action {
+    min-width: 260px;
+    height: 36px;
+  }
+  .eyebrow {
+    letter-spacing: 0.04em;
+  }
+  .identity {
+    font-size: 9px;
+  }
+}

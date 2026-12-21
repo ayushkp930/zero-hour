@@ -1,0 +1,234 @@
+.dock {
+  position: absolute;
+  right: 1.65em;
+  top: 6.35em;
+  bottom: 6.05em;
+  width: clamp(345px, 27vw, 485px);
+  isolation: isolate;
+}
+.dock .grab {
+  cursor: default;
+}
+.tabs {
+  min-width: 0;
+  overflow: hidden;
+}
+.tabs button {
+  min-width: 0;
+  white-space: nowrap;
+}
+.tabs:has(button:nth-child(5)) button:not(.selected) {
+  font-size: 0;
+  height: 36px;
+  width: 42px;
+}
+.tabs:has(button:nth-child(5)) button:not(.selected) svg {
+  font-size: 16px;
+}
+.wallpaper > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.netmapApp {
+  display: grid;
+  height: 100%;
+  grid-template-columns: minmax(0, 1fr) clamp(245px, 24%, 345px);
+  grid-template-rows: 3.65em minmax(0, 1fr);
+}
+.maphead,
+.coachHead,
+.intelnav,
+.address,
+.intelLead,
+.address label,
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+.maphead,
+.coachHead {
+  grid-column: 1/-1;
+  padding: 0 1.35em;
+  border-bottom: 1px solid var(--line);
+  color: var(--cyan);
+  font: 700 1.14em Rajdhani;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  background: #091c29;
+}
+.maphead div {
+  margin-left: auto;
+  display: flex;
+  gap: 1.4em;
+  font: 0.81em 'IBM Plex Mono';
+  text-transform: none;
+  letter-spacing: 0;
+}
+.mapstage {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse, #0d293b, #040c15 80%);
+  isolation: isolate;
+}
+.mapstage canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+.mapstage canvas:active {
+  cursor: grabbing;
+}
+.mapstage .node {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3em;
+  height: 3em;
+  margin: -1.5em;
+  white-space: nowrap;
+}
+.node span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 3em;
+  height: 3em;
+  display: grid;
+  place-items: center;
+  border-radius: 100%;
+  background: #061622;
+  box-shadow: 0 0 22px -4px currentColor;
+  border: 1px solid;
+  transition: scale 0.12s;
+  transform-origin: 0 0;
+}
+.node span svg {
+  width: 1.65em;
+  height: 1.65em;
+}
+.node strong {
+  position: absolute;
+  top: calc(100% + 0.7em);
+  padding: 0.23em 0.62em;
+  background: #06101cee;
+  letter-spacing: 0.02em;
+  font-size: 0.96em;
+  font-weight: 400;
+}
+.node.Infected span {
+  animation: signal 1.2s ease-in-out infinite alternate;
+}
+.node.Isolated span {
+  box-shadow: none;
+}
+.node[aria-pressed='true'] strong {
+  border: 1px solid;
+}
+.node:hover span,
+.node:focus-visible span {
+  scale: 1.15;
+  background: #163140;
+  outline: 2px solid;
+}
+@keyframes signal {
+  to {
+    box-shadow: 0 0 36px 5px #ff2a4baf;
+    background: #50162a;
+  }
+}
+.mapHint,
+.resetMap {
+  position: absolute;
+  z-index: 300;
+  bottom: 1.3em;
+  color: #98b4c6;
+  font-size: 0.92em;
+  background: #071421e0;
+  padding: 0.5em;
+}
+.mapHint {
+  left: 1em;
+  pointer-events: none;
+}
+.resetMap {
+  right: 1em;
+  border: 1px solid var(--line);
+}
+.fallback {
+  display: flex;
+  flex-direction: column;
+  gap: 3.8em;
+  align-items: center;
+  overflow: auto;
+  padding: 2em;
+}
+.fallback canvas {
+  display: none;
+}
+.fallback .node {
+  position: relative;
+}
+.fallback .node strong {
+  top: 0;
+  left: 100%;
+}
+.telemetry {
+  padding: 1.45em;
+  background: #091724;
+  border-left: 1px solid #28414e;
+}
+.shell select {
+  width: 100%;
+  border: 1px solid #305267;
+  background: #0c2130;
+  color: #e0f9ff;
+  margin: 0.9em 0;
+  padding: 0.7em;
+  cursor: pointer;
+  outline-color: var(--cyan);
+}
+.telemetry dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.55em;
+  padding: 1.25em 0;
+  border-block: 1px solid var(--line);
+  margin: 1.15em 0;
+}
+.telemetry dt,
+.telemetry small,
+.verify,
+.intelFoot {
+  color: var(--muted);
+}
+.telemetry dd {
+  text-align: right;
+}
+.telemetry p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4em;
+  margin: 0.7em 0;
+  font-size: 0.9em;
+}
+.telemetry p span {
+  color: var(--cyan);
+}
+.telemetry .light {
+  margin-top: 1.7em;
+}
+.telemetry button {
+  font-size: 1.02em;
+  white-space: nowrap;
+  padding-inline: 0.4em;
+}
+.telemetry small {
+  display: block;
+  margin-top: 1.3em;
+  font-size: 0.86em;
+}

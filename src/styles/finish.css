@@ -1,0 +1,224 @@
+.cutLight {
+  position: absolute;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    var(--base) 15%,
+    color-mix(in srgb, var(--cyan) 15%, var(--base)) 52%,
+    var(--base) 83%
+  );
+  animation: iris 0.52s cubic-bezier(0.16, 0.78, 0.25, 1) both;
+}
+.PANIC_CALL .cutLight {
+  animation-duration: 0.17s;
+  background: var(--pink);
+}
+@keyframes iris {
+  from {
+    opacity: 0.94;
+    clip-path: inset(0);
+  }
+  to {
+    opacity: 0;
+    clip-path: inset(48% 0);
+  }
+}
+.INTRO_GLOBE .monitor,
+.PANIC_CALL .call:not(.cutoff),
+.OS_LOGIN .login,
+.debrief > div,
+.DESKTOP .surface {
+  animation: acquire 0.48s ease-out both;
+}
+@keyframes acquire {
+  from {
+    opacity: 0;
+    transform: translateY(7px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.DESKTOP .debrief:before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent, var(--tone), transparent);
+  animation: handover 0.8s ease-out both;
+}
+@keyframes handover {
+  from {
+    opacity: 0.24;
+    transform: translateY(-65%);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(55%);
+  }
+}
+.login .actions {
+  margin: 4vh 0 1.6vh;
+}
+.guideChoice,
+.displayButton,
+.lesson h2,
+.drill button,
+.lesson nav {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+}
+.guideChoice {
+  cursor: pointer;
+  width: 92%;
+  font-size: clamp(12px, 1.55vh, 18px);
+  margin-bottom: 1.35vh;
+}
+.guideChoice input {
+  width: 1.2em;
+  height: 1.2em;
+  accent-color: var(--cyan);
+}
+.guideChoice span,
+.lesson h2 span,
+.displayButton kbd {
+  margin-left: auto;
+  color: var(--cyan);
+}
+.login .identity {
+  letter-spacing: 0.055em;
+  font-size: clamp(10px, 1.3vh, 16px);
+}
+.displayButton,
+.keylegend {
+  margin-top: 1.1em;
+  width: 100%;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.displayButton {
+  padding: 0.75em;
+  border: 1px solid var(--stroke);
+}
+.keylegend {
+  display: block;
+  color: var(--mutedText);
+}
+main .options .preferences label,
+main .options .action {
+  margin-top: 1.15vh;
+}
+main .options input[type='range'] {
+  margin-top: 0.5vh;
+}
+.lesson .panel {
+  width: min(610px, 92vw);
+  text-align: left;
+  line-height: 1.6;
+  font-size: 14px;
+}
+.lesson h2 {
+  font: 700 25px Rajdhani;
+  text-transform: uppercase;
+}
+.lesson progress {
+  display: block;
+  width: 100%;
+  height: 4px;
+  accent-color: var(--cyan);
+  margin: 1em 0 1.6em;
+}
+.lesson nav button {
+  border: 1px solid var(--stroke);
+  padding: 0.65em 0;
+  flex: 1;
+  font-size: 13px;
+}
+.lesson nav [aria-pressed='true'],
+.lesson button:not(.primary):hover {
+  background: var(--tint);
+  color: var(--light);
+}
+.lesson h3 {
+  font: 700 28px Rajdhani;
+  margin: 1em 0 0.25em;
+}
+.lesson p {
+  min-height: 5em;
+  color: #dde7ee;
+}
+.drill {
+  border-left: 2px solid var(--cyan);
+  padding: 1em;
+  background: var(--shade);
+  margin: 1.2em 0;
+  font-size: 13px;
+}
+.drill button {
+  font-size: 12px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  user-select: text;
+  color: var(--light);
+  width: 100%;
+}
+.drill svg {
+  flex: none;
+  width: 18px;
+}
+.drill output {
+  color: var(--mutedText);
+  display: block;
+  margin-top: 0.8em;
+  min-height: 3em;
+}
+.lesson .skipLesson {
+  margin: 1.2em auto 0;
+  display: block;
+  color: var(--mutedText);
+}
+@media (prefers-reduced-motion: reduce) {
+  main
+    :is(
+      .cutLight,
+      .surface,
+      .monitor,
+      .call,
+      .login,
+      .lighting i,
+      .lighting:after,
+      .frame,
+      .debrief,
+      .debrief > div,
+      .debrief:before
+    ) {
+    animation-duration: 1ms !important;
+  }
+}
+
+.chapterTwo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--tint);
+  color: var(--light);
+  border: 1px solid var(--stroke);
+  width: 92%;
+  margin-bottom: 1.4vh;
+  padding: 0.65em 0.8em;
+  font: 700 clamp(15px, 2.1vh, 23px) Rajdhani;
+}
+.chapterTwo:hover {
+  border-color: var(--cyan);
+}
+.login:has(.chapterTwo) .actions {
+  margin: 2vh 0 1vh;
+  gap: 1vh;
+}
+.login:has(.chapterTwo) h1 {
+  width: 80%;
+}

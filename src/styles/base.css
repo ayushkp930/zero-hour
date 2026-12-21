@@ -1,0 +1,245 @@
+@import 'tailwindcss';
+@source "../";
+:root {
+  --cyan: #00f0ff;
+  --red: #ff2a4b;
+  --amber: #ffb020;
+  --edge: clamp(24px, 4vw, 80px);
+  color: #d9f3ff;
+  font:
+    clamp(11px, 0.87vw, 15px) 'IBM Plex Mono',
+    monospace;
+}
+body {
+  overflow: hidden;
+}
+main {
+  height: 100dvh;
+  isolation: isolate;
+  position: relative;
+  background: #05080d;
+  overflow: hidden;
+}
+button,
+input {
+  cursor: pointer;
+  accent-color: var(--cyan);
+}
+button {
+  transition:
+    color 0.15s,
+    background 0.15s,
+    filter 0.15s;
+}
+button:hover,
+button:focus-visible {
+  color: white;
+  filter: brightness(1.25);
+}
+button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+button:disabled {
+  cursor: default;
+}
+.stars,
+.stars:before,
+.stars:after,
+.crt:after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+}
+.stars {
+  background:
+    radial-gradient(ellipse at 71% 50%, #07324766, transparent 65%),
+    linear-gradient(110deg, #04070b, transparent);
+}
+.stars:before {
+  background-image:
+    radial-gradient(#79dffd88 0.8px, transparent 1px), radial-gradient(#c2eafa55 0.7px, transparent 1px),
+    radial-gradient(#3186a8aa 0.8px, transparent 1px);
+  background-size:
+    113px 137px,
+    71px 61px,
+    193px 89px;
+  mask-image: linear-gradient(110deg, transparent, #000 75%);
+}
+.stars:after {
+  background:
+    linear-gradient(#13769624 1px, transparent 1px), linear-gradient(90deg, #13769624 1px, transparent 1px);
+  background-size: 5vw 5vw;
+  mask-image: radial-gradient(ellipse at 70% 52%, black, transparent 76%);
+}
+.crt:after {
+  z-index: 20;
+  background: repeating-linear-gradient(transparent 0 3px, #00000012 3px 4px);
+}
+header,
+footer {
+  position: absolute;
+  left: var(--edge);
+  right: var(--edge);
+  letter-spacing: 0.11em;
+  z-index: 2;
+}
+header {
+  top: 0;
+  height: 10vh;
+  border-bottom: 1px solid #24404c;
+  color: var(--cyan);
+}
+header:after,
+footer:after {
+  position: absolute;
+  content: '';
+  width: 62px;
+  background: var(--cyan);
+  height: 2px;
+  bottom: -1px;
+}
+header b {
+  font:
+    700 2rem Rajdhani,
+    sans-serif;
+  letter-spacing: 0.035em;
+  color: #e8faff;
+}
+header b span,
+footer strong,
+.red {
+  color: var(--cyan);
+}
+header small {
+  color: #7296a6;
+  font-size: 0.9rem;
+}
+header time {
+  color: #b9ced6;
+  border-left: 1px solid #344853;
+  padding-left: 1.6rem;
+}
+header button {
+  padding: 0.7rem;
+  color: #c8edf5;
+  border: 1px solid #314c58;
+  background: #0c1b25;
+}
+footer {
+  bottom: 0;
+  height: 8vh;
+  border-top: 1px solid #24404c;
+  color: #749ba9;
+  font-size: 0.95rem;
+}
+footer:after {
+  top: -1px;
+  right: 0;
+}
+footer svg {
+  color: var(--cyan);
+}
+footer i {
+  height: 16px;
+  border-left: 1px solid #34505c;
+  margin: 0 0.5em;
+}
+.incident {
+  color: #b4ceda;
+  letter-spacing: 0.04em;
+  animation: enter 0.4s;
+}
+.incident span {
+  margin: 0 1rem;
+  color: #507887;
+}
+.incident em,
+aside span {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--red);
+  box-shadow: 0 0 9px var(--red);
+  margin-right: 0.6em;
+  vertical-align: middle;
+}
+.orbit {
+  position: absolute;
+  width: min(74vw, 79vh);
+  aspect-ratio: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid #3a95ad52;
+  border-radius: 50%;
+  background: radial-gradient(circle, #03121e 53%, #00658550 63%, #009db816 68%, transparent 72%);
+  box-shadow: 0 0 120px #006a9124;
+}
+.orbit:before,
+.orbit:after,
+.orbit div {
+  position: absolute;
+  content: '';
+  inset: -5%;
+  border-radius: 50%;
+  border: 1px dashed #36819d57;
+}
+.orbit:after {
+  inset: -2%;
+  background: repeating-conic-gradient(#39caed88 0deg 0.16deg, transparent 0.17deg 2deg);
+  mask-image: radial-gradient(closest-side, transparent 98%, black 98%);
+  animation: rotate 130s linear infinite;
+}
+.orbit div {
+  inset: -17%;
+  border: 1px solid #32869a29;
+}
+.OS_LOGIN .orbit {
+  left: 71%;
+  width: min(54vw, 79vh);
+  transition: all 0.6s;
+}
+.OS_LOGIN > canvas {
+  opacity: 0.88;
+}
+.BIOS_BOOT .orbit,
+.DESKTOP .orbit {
+  display: none;
+}
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+@media (max-width: 760px) {
+  header small,
+  .status,
+  footer div.ml-auto,
+  footer i {
+    display: none;
+  }
+  footer {
+    letter-spacing: 0;
+    gap: 0.6rem;
+  }
+  .incident span {
+    margin: 0 0.2rem;
+  }
+}
+
+main:has(.unsupported):before {
+  position: absolute;
+  top: 11vh;
+  right: 4vw;
+  content: 'WebGL 2 unavailable • Enable hardware acceleration for 3D';
+  color: var(--amber);
+  z-index: 2;
+}

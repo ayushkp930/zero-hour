@@ -1,0 +1,11 @@
+{
+  "identifier": "main-window",
+  "description": "Allow only fullscreen switching for the local game window.",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:window:allow-is-fullscreen",
+    "core:window:allow-set-fullscreen"
+  ]
+}

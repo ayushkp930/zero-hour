@@ -1,0 +1,133 @@
+.boot,
+.monitor {
+  position: absolute;
+  left: var(--edge);
+  top: 16%;
+  line-height: 1.8;
+  color: #a3cbda;
+}
+.boot {
+  width: min(80vw, 720px);
+  font-size: min(1.15rem, 1.56vh);
+}
+.boot h2,
+.monitor h2 {
+  margin-bottom: 2vh;
+}
+.boot p span {
+  color: #477187;
+  margin-right: 1em;
+}
+.boot small {
+  display: block;
+  letter-spacing: 0.14em;
+  margin-top: 2vh;
+}
+.warn {
+  color: var(--amber);
+}
+.red {
+  color: var(--red);
+}
+.progress {
+  height: 3px;
+  background: #18353f;
+  margin-top: 3vh;
+}
+.progress div {
+  height: 100%;
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+}
+.skip {
+  position: fixed;
+  bottom: 12vh;
+  right: var(--edge);
+  color: var(--cyan);
+  letter-spacing: 0.15em;
+  padding: 1rem;
+}
+.call {
+  border-top: 2px solid var(--red);
+  width: min(90vw, 540px);
+}
+.call h2 {
+  color: #ff4762;
+}
+.video {
+  position: relative;
+  overflow: hidden;
+  height: min(30vh, 260px);
+  margin-top: 2vh;
+  background:
+    repeating-linear-gradient(#131e2877 0 2px, #7aaec455 2px 3px),
+    radial-gradient(ellipse, #92c2cc, #0b1926 76%);
+}
+.video div {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 12% 30% at 50% 39%, #030910 92%, transparent),
+    radial-gradient(ellipse 8% 23% at 50% 67%, #050b12 90%, transparent),
+    radial-gradient(ellipse 37% 35% at 50% 103%, #02080e 95%, transparent);
+  filter: blur(3px);
+  animation: jitter 1.7s steps(1) infinite;
+}
+.video:after,
+.cutoff .video:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(#03091288 0 3px, #499aaa55 3px 4px);
+}
+.video span {
+  position: absolute;
+  top: 8%;
+  left: 5%;
+  z-index: 1;
+}
+.wave {
+  width: 100%;
+  margin: 1vh auto;
+}
+.call p {
+  height: 4.6em;
+  font-size: 1.32rem;
+  color: white;
+}
+.call button {
+  display: flex;
+  gap: 1em;
+  align-items: center;
+  color: #ff546d;
+  border: 1px solid #883549;
+  padding: 1em;
+}
+.cutoff .video:before {
+  z-index: 2;
+  background: repeating-radial-gradient(#859399, #040611 1px, transparent 3px);
+  background-size: 7px 9px;
+  animation: jitter 0.09s infinite;
+}
+.tearing .call,
+.tearing .video div {
+  animation: jitter 0.18s steps(1) infinite;
+  text-shadow:
+    3px 0 red,
+    -3px 0 cyan;
+}
+@keyframes jitter {
+  35% {
+    translate: -3px 0;
+  }
+  37% {
+    translate: 8px 1px;
+    filter: contrast(2);
+  }
+  40% {
+    translate: 0;
+  }
+  89% {
+    translate: 2px -3px;
+  }
+}

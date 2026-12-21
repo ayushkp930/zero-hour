@@ -1,0 +1,332 @@
+[data-theme] .shell {
+  --line: var(--stroke);
+  --muted: var(--mutedText);
+  --green: var(--light);
+  color: #e2e8f0;
+}
+.shell .frame,
+.shell .hud,
+.shell .taskbar {
+  background: linear-gradient(
+    130deg,
+    color-mix(in srgb, var(--surface) 91%, transparent),
+    color-mix(in srgb, var(--base) 94%, transparent) 65%
+  );
+  backdrop-filter: blur(12px);
+  border-color: var(--stroke);
+}
+.shell .frame {
+  animation: materialize 0.32s cubic-bezier(0.2, 0.92, 0.25, 1.26);
+}
+.shell .frame.leaving {
+  animation: retract 0.18s ease-in forwards;
+  pointer-events: none;
+}
+@keyframes materialize {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes retract {
+  0% {
+    opacity: 1;
+  }
+  25% {
+    scale: 1.01;
+  }
+  100% {
+    transform: translateY(8px);
+    scale: 0.955;
+    opacity: 0;
+  }
+}
+.shell .frame.front {
+  border-color: color-mix(in srgb, var(--cyan) 45%, var(--stroke));
+  box-shadow:
+    0 1em 3em #0009,
+    0 0 calc(25px * var(--bloom)) var(--tint);
+}
+.shell .frame:before,
+.shell .hud:after,
+.shell .taskbar:before {
+  position: absolute;
+  content: '';
+  pointer-events: none;
+  inset: 0;
+  z-index: 5;
+  background:
+    linear-gradient(90deg, var(--cyan), var(--secondary), var(--pink)) top/100% 1px no-repeat,
+    linear-gradient(var(--light), var(--light)) left top/2px 14px no-repeat,
+    linear-gradient(var(--light), var(--light)) left top/14px 2px no-repeat,
+    linear-gradient(var(--highlight), var(--highlight)) right bottom/2px 14px no-repeat,
+    linear-gradient(var(--highlight), var(--highlight)) right bottom/14px 2px no-repeat;
+  opacity: 0.7;
+}
+.shell .frame:not(.front):before {
+  opacity: 0.37;
+}
+.shell .titlebar {
+  background: linear-gradient(100deg, var(--surface), var(--shade));
+  border-color: var(--stroke);
+}
+.shell .front .titlebar {
+  background: linear-gradient(100deg, var(--tint), transparent 56%, var(--surface));
+  box-shadow: inset 3px 0 var(--cyan);
+}
+.statusLed {
+  margin-left: 0.3em;
+  background: var(--muted);
+  width: 0.38em;
+  height: 0.38em;
+  border-radius: 50%;
+}
+.front .statusLed {
+  color: var(--cyan);
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+.spark {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  font-size: 0.9em;
+  color: var(--light);
+  white-space: nowrap;
+}
+.shell .spark svg {
+  width: 8em;
+  height: 3.1em;
+  background: repeating-linear-gradient(transparent 0 8px, var(--line) 9px);
+}
+.shell .meters {
+  gap: 1.7em;
+}
+.shell .meters i {
+  background: var(--line);
+  width: 4.7em;
+}
+.shell .meters .rose,
+.shell .bad,
+.shell .CRITICAL {
+  color: color-mix(in srgb, var(--pink) 80%, white);
+}
+.shell .WARN {
+  color: var(--amber);
+}
+.shell .INFO,
+.shell .aqua,
+.shell .wallpaper button,
+.shell .guide b,
+.shell .chat p b {
+  color: var(--light);
+}
+.shell .hud,
+.shell .taskbar {
+  box-shadow: 0 0 32px #0006;
+}
+.shell .taskbar .launchers button {
+  color: var(--light);
+  padding: 0 0.78em;
+}
+.shell .launchers button:nth-child(3n + 2) {
+  color: var(--highlight);
+}
+.shell .launchers button:nth-child(3n) {
+  color: var(--pink);
+}
+.shell .launchers button:nth-last-child(-n + 2) {
+  background: var(--tint);
+}
+.shell .launchers button:last-child {
+  color: var(--amber);
+}
+.shell .tabs button {
+  background: var(--shade);
+  color: var(--muted);
+  border-color: var(--stroke);
+}
+.shell .taskbar button:hover,
+.shell .filters button:hover,
+.shell .taskbar .selected,
+.shell .filters .selected,
+.shell .event:hover,
+.shell .event.picked,
+.shell .guide button:hover,
+.shell .choice:hover,
+.shell .responses button:hover {
+  background: var(--tint);
+  color: var(--light);
+  border-color: var(--cyan);
+}
+.shell .event {
+  border-color: color-mix(in srgb, var(--stroke) 48%, transparent);
+}
+.shell .event time,
+.shell .event span:nth-child(4),
+.shell .labels,
+.shell .chart > div:first-child {
+  color: var(--muted);
+}
+.shell .event span:last-child {
+  color: #e2e8f0;
+}
+.shell .missionbar:not(.urgent),
+.shell .chart,
+.shell .advisor,
+.shell .coachHead,
+.shell .maphead,
+.shell .toolbar,
+.shell .labels,
+.shell .guide,
+.shell .telemetry,
+.shell .drawer,
+.shell .briefing,
+.shell .toasts button {
+  background: linear-gradient(100deg, var(--surface), var(--shade));
+  border-color: var(--line);
+}
+.shell .missionbar:not(.urgent) {
+  color: var(--light);
+  border-left: 2px solid var(--cyan);
+}
+.shell .bonus {
+  color: var(--amber);
+  font-weight: bold;
+  margin-left: auto;
+}
+.shell .toasts button {
+  border-left: 3px solid currentColor;
+}
+.shell .choice,
+.shell .responses button,
+.shell select,
+.shell .light {
+  background: var(--shade);
+  color: var(--light);
+  border-color: var(--line);
+}
+.shell .choice.bad {
+  color: var(--pink);
+}
+.shell .light {
+  border-color: color-mix(in srgb, var(--cyan) 48%, transparent);
+  background: var(--tint);
+}
+.shell .mapstage {
+  background: radial-gradient(ellipse, var(--surface), var(--base) 84%);
+}
+.shell .node span,
+.shell .node strong,
+.shell .context,
+.shell .console,
+.shell .suggestions,
+.shell .lab input,
+.shell .ratio,
+.shell .address label,
+.shell .intelBrowser table {
+  background: var(--base);
+}
+.shell .node span {
+  box-shadow: 0 0 calc(23px * var(--bloom)) -4px currentColor;
+}
+.shell .bars {
+  background: repeating-linear-gradient(var(--line) 0 1px, transparent 1px 25%);
+}
+.shell .bars i {
+  box-shadow: 0 0 6px var(--tint);
+}
+.shell .intelBrowser {
+  background: linear-gradient(128deg, var(--base), var(--surface));
+  --violet: var(--highlight);
+}
+.shell .address,
+.shell .intelnav,
+.shell .intelFoot,
+.shell .intelnav .current {
+  background: var(--shade);
+}
+.shell .intelnav .current {
+  color: var(--light);
+}
+.shell .telemetry dt,
+.shell .guide button,
+.shell .preferences,
+.shell .details p {
+  color: var(--muted);
+}
+.shell .details .bad {
+  color: var(--pink);
+}
+.shell .task code,
+.shell .suggestions,
+.shell .prompt {
+  color: var(--light);
+}
+.shell .telemetry .light,
+.shell .telemetry .choice {
+  white-space: normal;
+}
+.shell .intro h2,
+.shell .chat h3,
+.shell .coachHead,
+.shell .toolbar,
+.shell .maphead,
+.shell .digest {
+  color: var(--light);
+}
+.shell .toasts button.bad {
+  border-color: var(--pink);
+}
+[data-quality='Low'] .shell .backdrop-blur-md {
+  backdrop-filter: none;
+  background: var(--shade);
+}
+@media (max-width: 1320px) {
+  .spark {
+    display: none;
+  }
+  .shell .taskbar {
+    padding-inline: 0.8em;
+  }
+}
+@media (max-width: 1460px) {
+  .shell .tabs:has(button:nth-child(4)) button:not(.selected) {
+    font-size: 0;
+    width: 38px;
+    height: 34px;
+  }
+  .shell .tabs:has(button:nth-child(4)) button:not(.selected) svg {
+    font-size: 16px;
+  }
+  .shell .hud {
+    gap: 1em;
+  }
+  .shell .station {
+    padding-left: 0.7em;
+  }
+}
+/* Avoid re-filtering overlapping full-size windows on every WebGL frame. */
+.shell[data-map] .backdrop-blur-md,
+.shell .frame:not(.front) {
+  backdrop-filter: none;
+  background: linear-gradient(130deg, var(--surface), var(--shade) 70%);
+}
+.DESKTOP:has(.shell[data-map]) .lighting:after,
+.DESKTOP:has(.shell[data-map]) .lighting i {
+  animation-play-state: paused;
+}
+.shell[data-map] .workarea {
+  transform: none !important;
+}
+.shell[data-map] .frame:after {
+  display: none;
+}
+.DESKTOP[data-calm] > canvas {
+  animation: none;
+  opacity: 0.52;
+}

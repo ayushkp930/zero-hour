@@ -1,0 +1,83 @@
+.frame {
+  position: absolute;
+  flex-direction: column;
+  min-width: 0;
+  box-shadow: 0 14px 44px #0009;
+  border: 1px solid #294553;
+  background: #08111b;
+  overflow: hidden;
+}
+.frame.front {
+  border-color: #357388;
+  box-shadow:
+    0 10px 36px #0009,
+    0 0 16px #00ecff09;
+}
+.frame:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(123deg, #c4faff05, transparent 38%),
+    radial-gradient(ellipse at 50% -60%, #b7edff08, transparent 72%);
+}
+.titlebar {
+  height: 3.45em;
+  flex: none;
+  background: linear-gradient(100deg, #112635, #0d1925);
+  border-bottom: 1px solid #264250;
+  user-select: none;
+}
+.front .titlebar {
+  background: linear-gradient(100deg, #0a3442, #0c1c29);
+  box-shadow: inset 3px 0 var(--cyan);
+}
+.grab {
+  font: 700 1.42em Rajdhani;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+  color: #edfbff;
+  gap: 0.68em;
+  flex: 1;
+  height: 100%;
+  padding-left: 0.9em;
+  cursor: grab;
+  touch-action: none;
+}
+.grab svg {
+  width: 1.15em;
+}
+.grab:active {
+  cursor: grabbing;
+}
+.titlebar button {
+  height: 100%;
+  width: 3.3em;
+  color: #a6c3d0;
+}
+.titlebar button svg {
+  width: 1.1em;
+}
+.titlebar button:last-child:hover {
+  background: #952740;
+  color: white;
+}
+.content {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+  container-type: inline-size;
+}
+.grip {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 18px;
+  height: 18px;
+  cursor: nwse-resize;
+  touch-action: none;
+  background: repeating-linear-gradient(135deg, transparent 0 3px, #6096a8 3px 4px);
+  mask: linear-gradient(135deg, transparent 45%, black 45%);
+  z-index: 4;
+}

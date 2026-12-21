@@ -1,0 +1,307 @@
+.missionbar {
+  position: absolute;
+  left: 1.65em;
+  right: 1.65em;
+  top: 5.7em;
+  height: 3.2em;
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding: 0 1.2em;
+  background: linear-gradient(110deg, #0c3442, #0a1927);
+  border: 1px solid #266073;
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+.missionbar b,
+.brief {
+  margin-left: auto;
+}
+.objective,
+.brief {
+  display: flex;
+  gap: 0.7em;
+  align-items: center;
+  letter-spacing: 0.03em;
+}
+.missionbar .objective,
+.missionbar span {
+  color: #edfbff;
+  text-transform: none;
+  padding-left: 1.4em;
+  border-left: 1px solid #47738a;
+}
+.urgent {
+  background: #30101b;
+  border-color: #bf2446;
+  color: #ff7083;
+}
+.urgent i {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: var(--red);
+  height: 3px;
+  box-shadow: 0 0 10px crimson;
+  transition: width 0.9s linear;
+}
+.urgent strong {
+  color: white;
+  font-size: 1.4em;
+}
+.shell .workarea {
+  margin-top: 4.9em;
+}
+.shell .dock,
+.shell .toasts {
+  top: 9.8em;
+}
+.shell .toasts button {
+  max-width: 33em;
+  text-align: left;
+}
+.briefing {
+  position: absolute;
+  z-index: 4;
+  right: 1.65em;
+  top: 9.7em;
+  bottom: 6em;
+  width: min(48vw, 700px);
+  background: #081621;
+  border: 1px solid #398398;
+  box-shadow: 0 0 60px #000c;
+  padding: 2em;
+}
+.closeBrief {
+  float: right;
+}
+.briefing h2 {
+  max-width: 88%;
+  line-height: 1.1;
+}
+.briefing p {
+  margin: 1.2em 0;
+  color: #9ebbc8;
+}
+.task {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1.3em;
+  text-align: left;
+  border-top: 1px solid var(--line);
+  padding: 1em 0.3em;
+  color: #afc5d3;
+}
+.task:hover {
+  background: #0b2634;
+}
+.task strong {
+  color: var(--cyan);
+  font-size: 0.86em;
+  width: 5.6em;
+  flex: none;
+}
+.task b,
+.task code {
+  display: block;
+  color: white;
+}
+.task code {
+  color: var(--green);
+  margin-top: 0.4em;
+}
+.task > svg {
+  margin-left: auto;
+}
+.transmission {
+  position: absolute;
+  z-index: 4;
+  bottom: 6em;
+  left: 22%;
+  width: 56%;
+  border: 1px solid #b891ff;
+  color: #efdeff;
+  background: #211939;
+  padding: 1em;
+  animation: fault 2s infinite;
+}
+.options .preferences label {
+  margin-top: 1.4rem;
+  text-transform: uppercase;
+}
+.preferences select,
+.shell .preferences select {
+  width: 8em;
+  margin: 0;
+  color: var(--cyan);
+  background: #07131b;
+  padding: 0.5em;
+  border: 1px solid #284853;
+}
+.options {
+  max-height: 94vh;
+  overflow: auto;
+}
+.debrief {
+  --tone: var(--cyan);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 30% 0, #063545, transparent 70%), #05080d;
+  animation: enter 0.7s;
+}
+.debrief.failure {
+  --tone: #ff4163;
+  background: radial-gradient(ellipse at 30% 0, #620c23, transparent 80%), #100409;
+}
+.reportSheet {
+  max-height: 94vh;
+  width: min(820px, 88vw);
+  background: #060e18ec;
+  border: 1px solid #334655;
+  border-top: 3px solid var(--tone);
+  padding: clamp(22px, 4.2vh, 48px);
+  box-shadow: 0 25px 95px #000b;
+}
+.reportTop,
+.endButtons {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+.reportTop {
+  font-size: 1em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 1px solid #28404f;
+  padding-bottom: 1.25em;
+  margin-bottom: 1.7em;
+}
+.reportTop span {
+  margin-left: auto;
+}
+.reportSheet > p,
+.reportTop svg,
+.scoreGrid b,
+.finding b {
+  color: var(--tone);
+}
+.reportSheet h1 {
+  color: #f0faff;
+  font: 700 clamp(44px, 7.3vh, 92px)/1.05 Rajdhani;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 0.12em 0;
+}
+.reportSheet p.reason {
+  color: #c3d0dd;
+  font-size: 1.09em;
+}
+.scoreGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 2em 0 1.2em;
+  border-block: 1px solid #28404f;
+  color: #90aaba;
+  gap: 1.4em;
+  padding: 1.5em 0;
+}
+.scoreGrid b {
+  display: block;
+  font: 700 2em Rajdhani;
+}
+.finding {
+  margin: 1.6em 0;
+  color: #b7d1da;
+}
+.finding b {
+  display: block;
+  text-transform: uppercase;
+  margin-bottom: 0.25em;
+}
+.endButtons .action {
+  font-size: 1.4em;
+  height: 3em;
+}
+.DESKTOP.tearing .workarea {
+  animation: fault 0.5s steps(1) infinite;
+}
+@media (max-height: 810px) {
+  .comms .camera {
+    height: 23vh;
+  }
+  .chat {
+    padding-top: 1em;
+  }
+  .comms .surveillance {
+    padding-top: 0.9em;
+  }
+  .reportSheet {
+    font-size: 12px;
+  }
+}
+
+.siem .event {
+  grid-template-columns: 6.7em 7.6em 7.4em 11em minmax(0, 1fr);
+}
+.siem .scroll {
+  overflow-anchor: none;
+}
+.shell .comms .lock:disabled {
+  opacity: 0.88;
+}
+.netmapApp .telemetry {
+  padding: 1em;
+}
+.netmapApp .telemetry dl {
+  padding: 0.8em 0;
+  margin: 0.8em 0;
+}
+.netmapApp .telemetry .light {
+  margin-top: 0.8em;
+}
+.netmapApp .telemetry p {
+  margin: 0.5em 0;
+}
+.shell .toasts {
+  top: auto;
+  bottom: 6.7em;
+  left: 2.2em;
+  right: auto;
+}
+.debrief .scoreGrid b {
+  letter-spacing: 0.02em;
+}
+.debrief.failure h1 {
+  animation: failureSignal 1.6s steps(1) 2;
+}
+@keyframes failureSignal {
+  9%,
+  22% {
+    text-shadow:
+      5px 0 #ff2445,
+      -2px 0 #44edf7;
+    translate: 4px 0;
+  }
+  12%,
+  25% {
+    text-shadow: none;
+    translate: 0;
+  }
+}
+@container (max-width:720px) {
+  .siem .event {
+    grid-template-columns: 6em 7em 7em 10em minmax(0, 1fr);
+  }
+}
+@media (max-height: 810px) {
+  .shell .comms .camera {
+    object-fit: fill;
+  }
+  .netmapApp .telemetry {
+    font-size: 11.5px;
+  }
+}

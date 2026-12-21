@@ -1,0 +1,194 @@
+{
+ "version": 1,
+ "title": "Night 1 — St. Jude Metro Hospital: The Ransomware Breach",
+ "duration": 420,
+ "hosts": [
+  {
+   "id": "SOC-07",
+   "ip": "10.10.0.7",
+   "name": "Analyst Console",
+   "subnet": "Management",
+   "files": {}
+  },
+  {
+   "id": "ws-hr-04",
+   "ip": "10.10.1.44",
+   "name": "HR Workstation",
+   "subnet": "Office",
+   "files": { "/home/analyst/notes.txt": "Windows response bridge • C:\\Windows\\Temp is mounted at /tmp. Pull process evidence before containment." }
+  },
+  {
+   "id": "AUTH-01",
+   "ip": "10.10.0.21",
+   "name": "Auth Server",
+   "subnet": "Identity",
+   "files": {}
+  },
+  {
+   "id": "fw-edge-01",
+   "ip": "10.10.0.1",
+   "name": "Edge Firewall",
+   "subnet": "Perimeter",
+   "files": { "/var/log/auth.log": "Dec 21 00:00:00 fw-edge-01 sshd[812]: Failed password for invalid user support from 185.220.101.47 port 54712 ssh2\nDec 21 00:00:01 fw-edge-01 sshd[812]: Last message repeated 31 times" }
+  },
+  {
+   "id": "SW-01",
+   "ip": "10.10.0.2",
+   "name": "Core Switch",
+   "subnet": "Backbone",
+   "files": {}
+  },
+  {
+   "id": "db-icu-core",
+   "ip": "10.10.2.15",
+   "name": "ICU Database",
+   "subnet": "Clinical",
+   "files": { "/etc/services.d/vitals": "CHG-331 • icu-vitals-sync reconciles alarms after midnight. Never interrupt bedside telemetry." }
+  },
+  {
+   "id": "srv-backup-01",
+   "ip": "10.10.3.8",
+   "name": "Backup Vault",
+   "subnet": "Recovery",
+   "files": { "/etc/backup.conf": "CR-2081 • Approved snapshot 02:10 to 05:40. pg_backup_cron uses encrypted replication." }
+  },
+  {
+   "id": "ROOM-01",
+   "ip": "10.10.4.42",
+   "name": "Server Room",
+   "subnet": "Physical",
+   "files": {}
+  },
+  {
+   "id": "HR-02",
+   "ip": "10.10.1.15",
+   "name": "HR Printer",
+   "subnet": "Office",
+   "files": {}
+  }
+ ],
+ "processes": [
+  { "host": "fw-edge-01", "pid": 812, "name": "sshd", "peer": "10.10.0.7:49720", "cpu": 0.3, "malicious": false },
+  { "host": "ws-hr-04", "pid": 1204, "name": "explorer.exe", "peer": "10.10.0.21:445", "cpu": 0.3, "malicious": false },
+  { "host": "db-icu-core", "pid": 1604, "name": "icu-vitals-sync", "peer": "10.10.2.20:2575", "cpu": 12, "malicious": false },
+  { "host": "db-icu-core", "pid": 831, "name": "postgres", "peer": "10.10.2.21:5432", "cpu": 0.3, "malicious": false },
+  { "host": "srv-backup-01", "pid": 402, "name": "vault-agent", "peer": "10.10.0.7:6514", "cpu": 0.3, "malicious": false },
+  { "host": "ROOM-01", "pid": 521, "name": "camera", "peer": "10.10.0.7:8554", "cpu": 0.3, "malicious": false }
+ ],
+ "sample": { "hash": "9ed5707da478d588f25d59fc5dad92a1d3fd9a442b1d153514bfa3972f674799", "host": "ws-hr-04", "path": "/tmp/svchost_upd.bin", "family": "KronosLock.v3", "ip": "185.220.101.47", "body": "AEGIS inert training sample | KronosLock.v3" },
+ "acts": [
+  { "at": 0, "title": "Reconnaissance" },
+  { "at": 105, "title": "Insider breach" },
+  { "at": 245, "title": "Lateral movement" },
+  { "at": 385, "title": "Handover" }
+ ],
+ "goals": [
+  { "key": "confirmed:probe", "at": 0, "label": "Triage failed SSH attempts", "app": "sentinel", "hint": "Inspect the firewall alert and classify the repeated attempts.", "command": "", "threat": false },
+  { "key": "reply:IT Admin:1", "at": 42, "label": "Verify the IT Admin request", "app": "comms", "hint": "Check the request with a trusted contact. Never bypass change control.", "command": "", "threat": false },
+  { "key": "hash:9ed5707da478d588f25d59fc5dad92a1d3fd9a442b1d153514bfa3972f674799", "at": 42, "label": "Hash the HR sample", "app": "terminal", "hint": "In SEC-Term run ssh ws-hr-04, then hash the file below. Windows Temp is mounted at /tmp.", "command": "sha256sum /tmp/svchost_upd.bin", "threat": false },
+  { "key": "scan:9ed5707da478d588f25d59fc5dad92a1d3fd9a442b1d153514bfa3972f674799", "at": 42, "label": "Verify the digest in HashScan", "app": "sandbox", "hint": "Open HashScan and scan the digest from SEC-Term. A completed detonation also verifies the sample.", "command": "", "threat": false },
+  { "key": "kill:ws-hr-04:4128", "at": 42, "label": "Stop the HR loader", "app": "terminal", "hint": "On ws-hr-04 compare ps aux and netstat -tunap. Stop only svchost_upd.bin.", "command": "kill -9 4128", "threat": true },
+  { "key": "block:185.220.101.47", "at": 42, "label": "Deny the beacon IP", "app": "terminal", "hint": "Apply the containment rule on ws-hr-04 or fw-edge-01.", "command": "iptables -A INPUT -s 185.220.101.47 -j DROP", "threat": true },
+  { "key": "lock", "at": 151, "label": "Lock the server room", "app": "comms", "hint": "Use the biometric lock before the intruder reaches the rack.", "command": "", "threat": true },
+  { "key": "isolate:ws-hr-04", "at": 245, "label": "Isolate HR from the ICU", "app": "netmap", "hint": "Choose HR Workstation and isolate Office, or use SEC-Term.", "command": "isolate ws-hr-04", "threat": true },
+  { "key": "kill:ws-hr-04:6632", "at": 245, "label": "Stop the secondary payload", "app": "terminal", "hint": "Run ssh ws-hr-04 to reach the isolated response console. Verify kl-stage2 in ps aux.", "command": "kill -9 6632", "threat": true },
+  { "key": "dismissed:vitals", "at": 108, "label": "Review the ICU spike", "app": "sentinel", "hint": "Check the vitals binary signature and CHG-331. Classify the CPU warning.", "command": "", "threat": false },
+  { "key": "dismissed:backup", "at": 152, "label": "Review the recovery job", "app": "sentinel", "hint": "Check the backup schedule and CR-2081 before classifying encrypted writes.", "command": "", "threat": false }
+ ],
+ "required": [
+  "hash:9ed5707da478d588f25d59fc5dad92a1d3fd9a442b1d153514bfa3972f674799",
+  "scan:9ed5707da478d588f25d59fc5dad92a1d3fd9a442b1d153514bfa3972f674799",
+  "kill:ws-hr-04:4128",
+  "block:185.220.101.47",
+  "lock",
+  "isolate:ws-hr-04",
+  "kill:ws-hr-04:6632"
+ ],
+ "traps": [
+  "vitals",
+  "backup"
+ ],
+ "threads": [
+  { "id": "Boss", "at": 0, "name": "M. Reyes", "text": "St. Jude Metro is on diversion watch. Review edge logins. Check change tickets before touching ICU or backup jobs.", "options": [ "Review logs", "Dismiss warning" ], "correct": 0, "reply": "Open the shift brief above your windows for objectives." },
+  { "id": "IT Admin", "at": 42, "name": "D. Park", "text": "Urgent maintenance! Whitelist 185.220.101.47. I’ll send a ticket later.", "options": [ "Whitelist IP", "Reject & verify" ], "correct": 1, "reply": "Callback verified an impersonation attempt. Block the address." },
+  { "id": "Staff", "at": 113, "name": "J. Lane", "text": "A contractor has a USB device and no badge. Did anyone authorize a rack visit?", "options": [ "Deny access", "Wave through" ], "correct": 0, "reply": "Watch camera 03. Lock the doors if they approach." }
+ ],
+ "events": [
+  {
+   "id": "probe",
+   "at": 0,
+   "alert": { "host": "fw-edge-01", "severity": "WARN", "source": "auth.log", "message": "32 failed SSH logins • invalid user support", "child": "sshd", "hostile": true, "src": "185.220.101.47", "command": "sshd: invalid user support [preauth]" },
+   "notice": "St. Jude Metro • Review the shift brief and classify edge activity."
+  },
+  {
+   "id": "loader",
+   "at": 42,
+   "alert": { "host": "ws-hr-04", "severity": "CRITICAL", "source": "Sysmon 1", "message": "PowerShell launched svchost_upd.bin • PID 4128", "child": "svchost_upd.bin", "hostile": true, "parent": "powershell.exe", "command": "C:\\Windows\\Temp\\svchost_upd.bin", "dst": "185.220.101.47", "hash": "9ed5707da478d588f25d59fc5dad92a1d3fd9a442b1d153514bfa3972f674799" },
+   "spawn": { "host": "ws-hr-04", "pid": 4128, "name": "svchost_upd.bin", "peer": "185.220.101.47:443", "cpu": 38, "malicious": true },
+   "drop": true,
+   "notice": "New message from IT Admin • Verify before granting access.",
+   "threat": 19
+  },
+  {
+   "id": "beacon",
+   "at": 70,
+   "alert": { "host": "ws-hr-04", "severity": "CRITICAL", "source": "Sysmon 3", "message": "Unknown TLS destination • svchost_upd.bin", "child": "svchost_upd.bin", "hostile": true, "dst": "185.220.101.47", "hash": "9ed5707da478d588f25d59fc5dad92a1d3fd9a442b1d153514bfa3972f674799" },
+   "unless": [
+    "kill:ws-hr-04:4128",
+    "block:185.220.101.47",
+    "isolate:ws-hr-04"
+   ],
+   "threat": 7
+  },
+  {
+   "id": "vitals",
+   "at": 108,
+   "alert": { "host": "db-icu-core", "severity": "WARN", "source": "EDR", "message": "CPU spike 94% • icu-vitals-sync • PID 1604", "child": "icu-vitals-sync", "hostile": false, "parent": "systemd", "command": "/usr/bin/icu-vitals-sync --reconcile • signed • CHG-331" },
+   "cpu": 94,
+   "notice": "ICU CPU spike • Verify the service owner."
+  },
+  { "notice": "Staff reports an unbadged visitor near the server room.", "at": 113, "id": "visitor" },
+  { "id": "motion", "at": 151, "motion": true, "notice": "CAM 03 • Unauthorized visitor carrying a BadUSB device!", "threat": 26 },
+  {
+   "id": "backup",
+   "at": 152,
+   "alert": { "host": "srv-backup-01", "severity": "WARN", "source": "Audit", "message": "Encrypted writes • pg_backup_cron • 8.4 GB/min", "child": "pg_backup_cron", "hostile": false, "parent": "cron", "command": "pg_backup_cron --snapshot • schedule CR-2081 • signed" },
+   "spawn": { "host": "srv-backup-01", "pid": 960, "name": "pg_backup_cron", "peer": "10.10.2.15:5432", "cpu": 81, "malicious": false }
+  },
+  { "id": "safe", "at": 151, "when": [ "lock" ], "notice": "Biometric seal verified • BadUSB attempt prevented.", "threat": -12 },
+  { "id": "usb", "at": 201, "unless": [ "lock" ], "ending": "RANSOMWARE", "notice": "The intruder reached the rack. A rogue USB device bypassed endpoint containment." },
+  { "id": "recovery", "at": 205, "when": [ "kill:ws-hr-04:4128", "block:185.220.101.47" ], "notice": "Beacon contained. Check the task queue for staged payloads." },
+  {
+   "id": "spread",
+   "at": 245,
+   "alert": { "host": "ws-hr-04", "severity": "CRITICAL", "source": "EDR", "message": "Secondary payload kl-stage2 • PID 6632 • ICU replication attempt", "child": "kl-stage2", "hostile": true, "parent": "taskeng.exe", "command": "kl-stage2 • queued task • PID 6632", "dst": "10.10.2.15", "hash": "9ed5707da478d588f25d59fc5dad92a1d3fd9a442b1d153514bfa3972f674799" },
+   "spawn": { "host": "ws-hr-04", "pid": 6632, "name": "kl-stage2", "peer": "10.10.2.15:5432", "cpu": 93, "malicious": true },
+   "threat": 56,
+   "notice": "Encryption staged • Isolate HR and terminate kl-stage2."
+  },
+  { "id": "lateral", "at": 278, "unless": [ "isolate:ws-hr-04", "kill:ws-hr-04:6632" ], "damage": 14, "notice": "ICU gateway rejected a replication attempt. Quarantine HR." },
+  { "id": "annex", "at": 304, "clue": "ANNEX / 07 • The board exported identifiable patient records before the breach. Preserve the vault manifest.", "notice": "Co-Pilot • Restricted archive fragment recovered." },
+  { "id": "clear", "at": 245, "when": [ "hash:9ed5707da478d588f25d59fc5dad92a1d3fd9a442b1d153514bfa3972f674799", "scan:9ed5707da478d588f25d59fc5dad92a1d3fd9a442b1d153514bfa3972f674799", "kill:ws-hr-04:4128", "block:185.220.101.47", "lock", "isolate:ws-hr-04", "kill:ws-hr-04:6632" ], "notice": "Encryption interrupted • Maintain watch through 06:00.", "threat": -45 },
+  { "id": "phish", "when": [ "reply:IT Admin:0" ], "at": 42, "damage": 20, "threat": 20, "notice": "Unauthorized exception detected. Co-Pilot trust policy changed. Override with a deny rule.", "allow": true },
+  { "id": "clinical", "at": 0, "any": [ "kill:db-icu-core:1604", "isolate:db-icu-core", "block:10.10.2.15" ], "damage": 90, "ending": "FIRED", "notice": "ICU telemetry interrupted. Bedside alarm delivery cannot be verified.", "trap": "vitals" },
+  { "id": "badVitals", "at": 0, "when": [ "confirmed:vitals" ], "damage": 20, "penalty": 35, "notice": "Clinical warning • CHG-331 authorizes vitals reconciliation.", "trap": "vitals" },
+  { "id": "badBackup", "at": 0, "any": [ "confirmed:backup", "isolate:srv-backup-01", "kill:srv-backup-01:960" ], "damage": 32, "penalty": 60, "notice": "Critical false positive • CR-2081 is an approved encrypted backup.", "trap": "backup" },
+  { "id": "backupReview", "at": 207, "notice": "Handover request • Classify the ICU CPU and backup alerts. Inspect their change tickets." },
+  { "id": "late", "at": 350, "when": [ "hash:9ed5707da478d588f25d59fc5dad92a1d3fd9a442b1d153514bfa3972f674799", "scan:9ed5707da478d588f25d59fc5dad92a1d3fd9a442b1d153514bfa3972f674799", "kill:ws-hr-04:4128", "block:185.220.101.47", "lock", "isolate:ws-hr-04", "kill:ws-hr-04:6632" ], "notice": "Day shift requests a final review of WARN events before handover." },
+  { "id": "reminder", "at": 365, "unless": [ "kill:ws-hr-04:6632" ], "notice": "Encryption imminent. Use the HR response console to check remaining processes." }
+ ],
+ "deadlines": [
+  { "from": 151, "to": 201, "label": "Server room • BadUSB", "required": [ "lock" ] },
+  { "from": 245, "to": 385, "label": "Ransomware encryption", "required": [ "hash:9ed5707da478d588f25d59fc5dad92a1d3fd9a442b1d153514bfa3972f674799", "scan:9ed5707da478d588f25d59fc5dad92a1d3fd9a442b1d153514bfa3972f674799", "kill:ws-hr-04:4128", "block:185.220.101.47", "lock", "isolate:ws-hr-04", "kill:ws-hr-04:6632" ] }
+ ],
+ "facility": "St. Jude Metro Hospital",
+ "map": [
+  "SW-01",
+  "fw-edge-01",
+  "AUTH-01",
+  "db-icu-core",
+  "ROOM-01",
+  "srv-backup-01",
+  "ws-hr-04"
+ ]
+}

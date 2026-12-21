@@ -1,0 +1,192 @@
+.intelBrowser {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(ellipse at top right, #211837, #090e19 67%);
+  --violet: #c3a2ff;
+}
+.address,
+.intelnav,
+.intelFoot {
+  border-bottom: 1px solid #332f4a;
+  background: #111423;
+  flex: none;
+  padding: 0.9em 1.4em;
+}
+.address label {
+  flex: 1;
+  border: 1px solid #3b3859;
+  background: #090e18;
+  padding: 0.52em 0.9em;
+  color: var(--violet);
+}
+.address input {
+  outline: none;
+  cursor: text;
+  flex: 1;
+  color: #e3d8ff;
+}
+.address button,
+.intelnav button {
+  padding: 0.4em;
+  color: #a2aabe;
+}
+.intelnav {
+  padding-block: 0;
+}
+.intelnav button {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.9em;
+}
+.intelnav .current {
+  color: var(--violet);
+  border-bottom: 2px solid;
+  background: #1b1930;
+}
+.intelBrowser .scroll {
+  padding: 2em 3em;
+  flex: 1;
+  line-height: 1.7;
+}
+.intelLead {
+  margin-bottom: 1.8em;
+}
+.intelLead h2,
+.intelLead > svg,
+.intelBrowser article b {
+  color: var(--violet);
+}
+.intelLead > svg {
+  font-size: 2.6em;
+}
+.intelLead small {
+  margin-left: auto;
+  color: #76e8c6;
+}
+.intelBrowser table {
+  width: 100%;
+  margin: 1.4em 0;
+  background: #171b2c;
+  text-align: left;
+}
+.intelBrowser th,
+.intelBrowser td {
+  padding: 1em;
+  border-bottom: 1px solid #34314b;
+}
+.intelBrowser th {
+  color: var(--violet);
+}
+.intelBrowser td:nth-child(2) {
+  color: #ffbd72;
+}
+.intelBrowser article {
+  padding: 1em 0;
+  border-top: 1px solid #35304a;
+  display: flex;
+  gap: 2em;
+}
+.intelBrowser time {
+  color: #8295ad;
+}
+.intelBrowser .choice {
+  border-color: #403959;
+  background: #19192b;
+  color: var(--violet);
+  margin-top: 1.6em;
+}
+.intelFoot {
+  font-size: 0.88em;
+  letter-spacing: 0.08em;
+  border-top: 1px solid #332f4a;
+}
+.advisor {
+  height: 100%;
+  background: radial-gradient(ellipse at top left, #0b2936, #07111e 64%);
+}
+.coachHead {
+  padding: 1em;
+  gap: 0.65em;
+}
+.coachHead button {
+  margin-left: auto;
+  color: #bcddec;
+}
+.advisor .context {
+  background: #06131d;
+  padding: 1em;
+  border-left: 2px solid #245b73;
+  overflow-wrap: anywhere;
+}
+.advisor .details h3:first-child {
+  margin: 0;
+}
+.context p {
+  margin-bottom: 0;
+}
+.suggestions {
+  background: #030c13;
+  color: #76e8c6;
+  padding: 1em;
+}
+.suggestions code {
+  display: block;
+  line-height: 1.85;
+}
+.verify {
+  font-size: 0.94em;
+}
+.distorted {
+  box-shadow: inset 2px 0 #ff2a4b91;
+  animation: fault 4.8s steps(1) infinite;
+}
+@keyframes fault {
+  22%,
+  29%,
+  88% {
+    box-shadow:
+      inset -2px 0 #ff2a4b,
+      inset 2px 0 cyan;
+    text-shadow: 1px 0 #ff2a4b;
+  }
+  23%,
+  31%,
+  90% {
+    box-shadow: inset 1px 0 #ff2a4b80;
+    text-shadow: none;
+  }
+}
+@container (max-width:850px) {
+  .telemetry {
+    padding: 1em;
+  }
+  .node {
+    font-size: 10px;
+  }
+  .intelBrowser .scroll {
+    padding: 1em;
+  }
+  .maphead div {
+    gap: 0.8em;
+  }
+}
+
+.DESKTOP > canvas {
+  animation: edgePulse 1.8s ease-in-out infinite alternate;
+}
+@keyframes edgePulse {
+  from {
+    opacity: 0.42;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@container (max-width:410px) {
+  .camera {
+    height: auto;
+    aspect-ratio: 640/300;
+  }
+}

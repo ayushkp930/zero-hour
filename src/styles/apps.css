@@ -1,0 +1,199 @@
+.comms,
+.split {
+  height: 100%;
+  display: flex;
+}
+.comms {
+  flex-direction: column;
+}
+.camera {
+  width: 100%;
+  object-fit: cover;
+  height: clamp(135px, 28vh, 350px);
+  background: #0d241d;
+}
+.surveillance,
+.chat {
+  padding: var(--pad);
+}
+.surveillance {
+  padding-bottom: 0;
+}
+.shell .lock {
+  color: #ff627a;
+  background: #321522;
+  border-color: #873246;
+  margin-top: 0.68em;
+}
+.lock:disabled {
+  color: var(--green);
+  background: #0e3028;
+  border-color: #225e52;
+  opacity: 1;
+}
+.chat {
+  flex: 1;
+}
+.chat h3 {
+  color: var(--cyan);
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+.chat .filters {
+  margin: 0.65em 0;
+  min-height: 2.9em;
+}
+.chat button {
+  flex: 1;
+}
+.chat i {
+  color: var(--cyan);
+  margin: 0;
+}
+.chat p {
+  margin: 0.88em 0;
+  line-height: 1.6;
+}
+.chat p b {
+  color: #eefcff;
+}
+.responses {
+  display: flex;
+  gap: 0.65em;
+}
+.responses button {
+  margin: 0;
+  color: #bcefff;
+  padding: 0.7em 0.5em;
+}
+@container (min-width:780px) {
+  .comms {
+    flex-direction: row;
+  }
+  .surveillance,
+  .chat {
+    width: 50%;
+    flex: none;
+  }
+  .camera {
+    height: auto;
+    aspect-ratio: 1.65;
+  }
+}
+.console {
+  flex: 1;
+  min-width: 0;
+  background: #040c12;
+}
+.console .scroll {
+  padding: var(--pad);
+  flex: 1;
+  cursor: text;
+}
+.console pre,
+.prompt {
+  white-space: pre-wrap;
+  font: inherit;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.console pre {
+  margin-bottom: 0.3em;
+}
+.prompt {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  color: var(--green);
+}
+.prompt input {
+  min-width: 10em;
+  flex: 1;
+  outline: none;
+  color: white;
+  caret-color: var(--cyan);
+  cursor: text;
+}
+.guide {
+  width: 32%;
+  border-left: 1px solid var(--line);
+  background: #0b1925;
+}
+.guide h3 {
+  padding: 1em;
+}
+.guide button {
+  display: block;
+  text-align: left;
+  width: 100%;
+  padding: 0.8em 1em;
+  color: var(--muted);
+  font-size: 0.95em;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.guide b {
+  display: block;
+  color: var(--cyan);
+  margin-bottom: 0.3em;
+}
+.guide svg {
+  width: 1em;
+}
+.lab {
+  height: 100%;
+}
+.lab .details {
+  padding: 1em 2.4em;
+}
+.lab form {
+  display: flex;
+  gap: 1em;
+}
+.lab input {
+  flex: 1;
+  min-width: 0;
+  cursor: text;
+  background: #050d16;
+  border: 1px solid #2c5065;
+  padding: 0.9em;
+  outline-color: var(--cyan);
+}
+.lab form button {
+  width: auto;
+  margin: 0;
+}
+.report {
+  display: flex;
+  gap: 2.5em;
+  align-items: center;
+  margin: 2em 0;
+}
+.ratio {
+  border-radius: 50%;
+  width: 9em;
+  height: 9em;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  border: 0.4em solid currentColor;
+  background: #0c1724;
+}
+.ratio strong {
+  font: 700 3.2em/1 Rajdhani;
+}
+.hashtext {
+  color: #93acba;
+  overflow-wrap: anywhere;
+}
+.timeline {
+  margin: 1.6em 0;
+  background: #183044;
+}
+.timeline i {
+  display: block;
+  height: 4px;
+  background: var(--cyan);
+  transition: width 0.2s;
+}

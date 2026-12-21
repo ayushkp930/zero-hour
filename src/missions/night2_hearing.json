@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "title": "Night 2 — The Glasshouse Hearing",
+  "duration": 300,
+  "hosts": [
+    {"id":"SOC-07","ip":"10.10.0.7","name":"Analyst Console","subnet":"Management","files":{}},
+    {"id":"ws-hr-04","ip":"10.10.1.44","name":"HR Workstation","subnet":"Office","files":{"/home/analyst/notes.txt":"Windows response bridge • C:\\Windows\\Temp is mounted at /tmp. Pull process evidence before containment."}},
+    {"id":"AUTH-01","ip":"10.10.0.21","name":"Auth Server","subnet":"Identity","files":{}},
+    {"id":"fw-edge-01","ip":"10.10.0.1","name":"Edge Firewall","subnet":"Perimeter","files":{}},
+    {"id":"SW-01","ip":"10.10.0.2","name":"Core Switch","subnet":"Backbone","files":{}},
+    {"id":"db-icu-core","ip":"10.10.2.15","name":"ICU Database","subnet":"Clinical","files":{"/etc/services.d/vitals":"CHG-331 • icu-vitals-sync reconciles alarms after midnight. Never interrupt bedside telemetry."}},
+    {"id":"srv-backup-01","ip":"10.10.3.8","name":"Backup Vault","subnet":"Recovery","files":{"/etc/backup.conf":"CR-2081 • Approved snapshot 02:10 to 05:40. pg_backup_cron uses encrypted replication.","/opt/annex.log":"ANNEX 07 | Original ledger • retained by court order 17B\n23:11  Approved by Office of the Chair • 4,812 records sent to Lattice Research without consent.\n23:46  Emergency diversion starts. The export predates the breach.\nDeliver the signed receipt to Ethics. Never send patient files."}},
+    {"id":"ROOM-01","ip":"10.10.4.42","name":"Server Room","subnet":"Physical","files":{}},
+    {"id":"HR-02","ip":"10.10.1.15","name":"HR Printer","subnet":"Office","files":{}}
+  ],
+  "processes": [
+    {"host":"fw-edge-01","pid":812,"name":"sshd","peer":"10.10.0.7:49720","cpu":0.3,"malicious":false},
+    {"host":"ws-hr-04","pid":1204,"name":"explorer.exe","peer":"10.10.0.21:445","cpu":0.3,"malicious":false},
+    {"host":"db-icu-core","pid":1604,"name":"icu-vitals-sync","peer":"10.10.2.20:2575","cpu":12,"malicious":false},
+    {"host":"db-icu-core","pid":831,"name":"postgres","peer":"10.10.2.21:5432","cpu":0.3,"malicious":false},
+    {"host":"srv-backup-01","pid":402,"name":"vault-agent","peer":"10.10.0.7:6514","cpu":0.3,"malicious":false},
+    {"host":"ROOM-01","pid":521,"name":"camera","peer":"10.10.0.7:8554","cpu":0.3,"malicious":false}
+  ],
+  "sample": {"host":"AUTH-01","path":"/tmp/archive-mirror","body":"AEGIS inert fixture | Glasshouse // Annex 07","hash":"e04cd4fac402e575b9a6a1d1463f19c32a95376c70d5e92f0c5ee1fe31b82412","family":"Glasshouse","ip":"203.0.113.82"},
+  "acts": [
+    {"at":0,"title":"Annex 07"},
+    {"at":100,"title":"Evidence hold"},
+    {"at":165,"title":"Failover"},
+    {"at":205,"title":"The hearing"}
+  ],
+  "goals": [
+    {"key":"read:srv-backup-01:/opt/annex.log","at":0,"label":"Read the vault ledger","app":"terminal","hint":"Connect using ssh srv-backup-01 and read the original export log.","command":"cat /opt/annex.log","threat":false},
+    {"key":"confirmed:mirror","at":26,"label":"Classify the unauthorized mirror","app":"sentinel","hint":"Find the unsigned archive-mirror event on AUTH-01 and confirm the threat.","command":"","threat":true},
+    {"key":"scan:e04cd4fac402e575b9a6a1d1463f19c32a95376c70d5e92f0c5ee1fe31b82412","at":26,"label":"Identify the mirror file","app":"sandbox","hint":"In SIEM select the archive-mirror event and choose Open in HashScan.","command":"","threat":false},
+    {"key":"kill:AUTH-01:7221","at":26,"label":"Stop the unauthorized sync","app":"terminal","hint":"Use ssh AUTH-01 and ps aux. Stop archive-mirror only.","command":"kill -9 7221","threat":true},
+    {"key":"dismissed:backup","at":56,"label":"Review legal hold 17B","app":"sentinel","hint":"A court order protects the signed vault snapshot. Inspect the change reference.","command":"","threat":false},
+    {"key":"lock","at":100,"label":"Keep the vault sealed","app":"comms","hint":"Lock the biometric doors to protect the evidence.","command":"","threat":true},
+    {"key":"dismissed:vitals","at":139,"label":"Check the ICU change ticket","app":"sentinel","hint":"Verify the signed CHG-331 reconciliation in the event inspector.","command":"","threat":false},
+    {"key":"isolate:AUTH-01","at":165,"label":"Quarantine the rogue replica","app":"netmap","hint":"The standby identity service is online. Select Auth Server and isolate Identity.","command":"isolate AUTH-01","threat":true},
+    {"key":"reply:Ethics:0","at":205,"label":"Deliver the signed receipt","app":"comms","hint":"Open Ethics in Comms. Share the signed receipt without sending any patient files.","command":"","threat":false}
+  ],
+  "required": [
+    "read:srv-backup-01:/opt/annex.log",
+    "confirmed:mirror",
+    "scan:e04cd4fac402e575b9a6a1d1463f19c32a95376c70d5e92f0c5ee1fe31b82412",
+    "kill:AUTH-01:7221",
+    "lock",
+    "isolate:AUTH-01",
+    "reply:Ethics:0"
+  ],
+  "traps": [
+    "vitals",
+    "backup"
+  ],
+  "threads": [
+    {"id":"Boss","at":0,"name":"M. Reyes","text":"The board blamed last night’s breach for the leak. Find the original ledger on srv-backup-01 before the hearing.","options":["Preserve the ledger","Purge the archive"],"correct":0,"reply":"Legal hold 17B covers the vault. Keep its snapshot running."},
+    {"id":"Chair","at":72,"name":"Office of the Chair","text":"This review could close the hospital. Withdraw the evidence and I will sign your promotion tonight.","options":["Accept the offer","Refuse and document"],"correct":1,"reply":"Your refusal has been logged. A security officer is on the way."},
+    {"id":"Ethics","at":205,"name":"Dr. Noor • Ethics","text":"We can request a court injunction with the export receipt alone. What can you release?","options":["Signed receipt only","Send full records"],"correct":0,"reply":"Receipt verified. We have enough to stop the sale without exposing a single patient."}
+  ],
+  "events": [
+    {"id":"start","at":0,"notice":"Court order 17B • Open the shift brief. Read the vault ledger before 03:00.","alert":{"host":"srv-backup-01","severity":"INFO","source":"Audit","message":"Original ledger retained at /opt/annex.log","child":"vault-agent","hostile":false}},
+    {"id":"mirror","at":26,"drop":true,"threat":32,"notice":"Identity replica • Unauthorized archive mirror detected.","alert":{"host":"AUTH-01","severity":"CRITICAL","source":"EDR","child":"archive-mirror","parent":"sync-agent","hostile":true,"hash":"e04cd4fac402e575b9a6a1d1463f19c32a95376c70d5e92f0c5ee1fe31b82412","dst":"203.0.113.82","command":"archive-mirror • unsigned • PID 7221","message":"Unsigned archive-mirror • export outside legal hold"},"spawn":{"host":"AUTH-01","name":"archive-mirror","pid":7221,"cpu":54,"malicious":true,"peer":"203.0.113.82:443"}},
+    {"id":"proof","at":0,"when":["read:srv-backup-01:/opt/annex.log"],"clue":"Annex 07 • The chair approved the transfer 35 minutes before the emergency. The breach was a cover story.","notice":"Original ledger preserved. Keep the vault connected."},
+    {"id":"backup","at":56,"notice":"Vault snapshot active. Check the court order.","alert":{"host":"srv-backup-01","severity":"WARN","source":"Audit","child":"vault-agent","hostile":false,"command":"vault-agent • court order 17B • signed","message":"Large snapshot • legal hold 17B"}},
+    {"id":"offer","at":72,"notice":"Private message from the Chair. Check Comms."},
+    {"id":"motion","at":100,"motion":true,"threat":25,"notice":"CAM 03 • An executive aide is approaching the evidence rack!"},
+    {"id":"secure","at":100,"when":["lock"],"notice":"Physical access denied. Evidence intact.","threat":-18},
+    {"id":"vitals","at":139,"alert":{"host":"db-icu-core","severity":"WARN","source":"EDR","message":"CPU spike 94% • icu-vitals-sync • PID 1604","child":"icu-vitals-sync","hostile":false,"parent":"systemd","command":"/usr/bin/icu-vitals-sync --reconcile • signed • CHG-331"},"cpu":94,"notice":"ICU CPU spike • Verify the service owner."},
+    {"id":"standby","at":165,"threat":38,"notice":"Failover complete. Quarantine AUTH-01 in NetMap to stop the second export.","alert":{"host":"AUTH-01","severity":"CRITICAL","source":"Audit","message":"Unapproved export queued on identity replica","child":"replica-queue","hostile":true}},
+    {"id":"ethics","at":205,"notice":"Ethics is ready to testify. Choose the evidence to release in Comms."},
+    {"id":"bribe","at":72,"when":["reply:Chair:0"],"ending":"FIRED","notice":"The monitored offer becomes evidence against you. Your access is revoked."},
+    {"id":"purge","at":0,"any":["reply:Boss:1","isolate:srv-backup-01","kill:srv-backup-01:402"],"ending":"FIRED","notice":"You broke the court order. The original ledger is no longer admissible."},
+    {"id":"privacy","at":205,"when":["reply:Ethics:1"],"ending":"FIRED","notice":"The review panel received identifiable medical records. You repeated the breach."},
+    {"id":"mistake","at":26,"when":["dismissed:mirror"],"ending":"FIRED","notice":"The unauthorized mirror was cleared for release. The board revoked your access."},
+    {"id":"clinical","at":0,"any":["kill:db-icu-core:1604","isolate:db-icu-core","block:10.10.2.15"],"damage":90,"ending":"FIRED","notice":"ICU telemetry interrupted. Bedside alarm delivery cannot be verified.","trap":"vitals"},
+    {"id":"badVitals","at":0,"when":["confirmed:vitals"],"damage":20,"penalty":35,"notice":"Clinical warning • CHG-331 authorizes vitals reconciliation.","trap":"vitals"},
+    {"id":"vault","at":56,"when":["confirmed:backup"],"trap":"backup","damage":25,"penalty":40,"notice":"The snapshot was covered by court order 17B."},
+    {"id":"win","at":205,"when":["read:srv-backup-01:/opt/annex.log","confirmed:mirror","scan:e04cd4fac402e575b9a6a1d1463f19c32a95376c70d5e92f0c5ee1fe31b82412","kill:AUTH-01:7221","lock","isolate:AUTH-01","reply:Ethics:0"],"threat":-70,"ending":"VICTORY","notice":"The court freezes the sale. At sunrise the board resigns. All 4,812 patients are notified and ICU monitoring stays online."}
+  ],
+  "deadlines": [
+    {"from":100,"to":150,"label":"Evidence seizure","required":["lock","read:srv-backup-01:/opt/annex.log"]},
+    {"from":165,"to":265,"label":"Second export","required":["confirmed:mirror","scan:e04cd4fac402e575b9a6a1d1463f19c32a95376c70d5e92f0c5ee1fe31b82412","kill:AUTH-01:7221","lock","isolate:AUTH-01"]},
+    {"from":265,"to":300,"label":"Court adjourns","required":["read:srv-backup-01:/opt/annex.log","confirmed:mirror","scan:e04cd4fac402e575b9a6a1d1463f19c32a95376c70d5e92f0c5ee1fe31b82412","kill:AUTH-01:7221","lock","isolate:AUTH-01","reply:Ethics:0"]}
+  ],
+  "facility": "St. Jude • Evidence hold",
+  "map": [
+    "SW-01",
+    "fw-edge-01",
+    "AUTH-01",
+    "db-icu-core",
+    "ROOM-01",
+    "srv-backup-01",
+    "ws-hr-04"
+  ]
+}
